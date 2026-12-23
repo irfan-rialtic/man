@@ -1,0 +1,1 @@
+var e=`/assets/portal-D65LeI2c.glb`,t=`/assets/baked-D9ToIk3b.jpg`;export{e as n,t};

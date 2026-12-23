@@ -1,0 +1,1 @@
+var e=`man380028@gmail.com`,t=({subject:t=``,body:n=``}={})=>`mailto:${e}?subject=${encodeURIComponent(t)}&body=${encodeURIComponent(n.slice(0,1500))}`;export{t as n,e as t};

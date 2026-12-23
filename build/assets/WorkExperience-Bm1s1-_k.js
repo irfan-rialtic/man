@@ -1,0 +1,12 @@
+import{t as e}from"./ScrollBox-_aVr7YW8.js";import{n as t}from"./react-LsdaErSN.js";var n=[{date:`Present`,description:`- Working as a VFX artist at Whales Visual Effects, Hyderabad, delivering high-quality visual effects for film and media projects.
+      - Applying roto, paint/prep and compositing expertise to produce clean, production-ready shots under tight deadlines.
+      - Worked as a team lead, guiding artists and trained 300 students in VFX.`,role:`VFX ARTIST
+        WHALES VISUAL EFFECTS`},{date:`2.5 Years`,description:`- Composited footage into polished final shots, delivering a good output for any type of compositing footage.
+      - Created effective backgrounds and title presentations.
+      - Worked independently and in a team under extreme deadline pressure.`,role:`VFX COMPOSITING ARTIST
+        ROTO MAKER`},{date:`3 Years`,description:`- Handled prep, comp and paint work: clean plates, wire and object removal.
+      - Recognised with Best Employee Award (2019, 2021, 2023) and Best Team Award (2022).`,role:`VFX PREP, COMP & PAINT ARTIST
+        ROTO MAKER`},{date:`1 Year`,description:`- Started the VFX career creating rotoscoping mattes using Silhouette and Mocha.
+      - Built a strong foundation in precision, edge quality and shot-to-shot consistency.`,role:`VFX ROTO ARTIST
+        ROTO MAKER`}],r=t(),i=[`#7ab800`,`#0085c3`,`#f2af00`,`#ce1126`,`#6e2585`],a=e=>e.split(`
+`).map(e=>e.trim()).filter(Boolean),o=e=>a(e).map(e=>e.replace(/^-\s*/,``));function s(){return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(`header`,{className:`relative`,children:(0,r.jsx)(`h1`,{children:`Work Experience :`})}),(0,r.jsx)(e,{as:`ol`,className:`exp-timeline`,children:n.map((e,t)=>(0,r.jsxs)(`li`,{className:`exp-item ${t%2==0?`exp-item--right`:`exp-item--left`}`,style:{"--accent":i[t%i.length],"--i":t},children:[(0,r.jsx)(`span`,{className:`exp-dot`,"aria-hidden":`true`,children:t===0?`✓`:`●`}),(0,r.jsxs)(`article`,{className:`exp-card`,children:[(0,r.jsx)(`time`,{className:`exp-date`,children:e.date}),(0,r.jsx)(`h4`,{className:`exp-role`,children:a(e.role).map(e=>(0,r.jsx)(`span`,{children:e},e))}),(0,r.jsx)(`ul`,{className:`exp-points`,children:o(e.description).map(e=>(0,r.jsx)(`li`,{children:e},e))})]})]},`${e.role}-${e.date}`))})]})}export{s as default};
