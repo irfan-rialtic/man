@@ -1,0 +1,155 @@
+/* Work-experience timeline
+   Desktop: two-column zig-zag grid. Every card spans two grid rows, so a card on
+   one side overlaps the neighbouring card's rows on the other side and the whole
+   timeline stays short enough to fit the screen.
+   Tablet/phone: one column. The list scrolls inside itself only if it must. */
+
+.exp-timeline {
+  --line-gradient: linear-gradient(
+    to bottom,
+    #7ab800 0%,
+    #0085c3 35%,
+    #f2af00 50%,
+    #ce1126 65%,
+    #6e2585 100%
+  );
+
+  list-style: none;
+  margin: 0 auto;
+  padding: 1.1rem 0.5rem 0.5rem;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  row-gap: clamp(0.5rem, 1.6vh, 1rem);
+  align-content: start;
+
+  /* the vertical line; "local" makes it scroll with the content */
+  background: var(--line-gradient) no-repeat 50% 0 / 4px 100%;
+  background-attachment: local;
+}
+
+.exp-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* card i occupies rows i+1 and i+2 */
+  grid-row: calc(var(--i) + 1) / span 2;
+}
+
+.exp-item--right {
+  grid-column: 2;
+}
+
+.exp-item--left {
+  grid-column: 1;
+}
+
+.exp-dot {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 34px;
+  text-align: center;
+  box-shadow: 0 0 14px var(--accent);
+}
+
+/* dots sit on the centre line (half the column gap + half the dot width away) */
+.exp-item--right .exp-dot {
+  left: -37px;
+}
+
+.exp-item--left .exp-dot {
+  right: -37px;
+}
+
+.exp-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+.exp-date {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.05em 0.9em;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exp-role {
+  margin: 0 0 0.4rem;
+  font-size: clamp(0.85rem, 0.5vw + 0.6rem, 1.1rem);
+  font-weight: 700;
+  line-height: 1.35;
+
+  span {
+    display: block;
+  }
+}
+
+.exp-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #fefce8;
+  font-size: clamp(0.72rem, 0.35vw + 0.58rem, 0.9rem);
+  line-height: 1.5;
+
+  li {
+    position: relative;
+    padding-left: 0.9em;
+    margin-bottom: 0.3em;
+
+    &::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+    }
+  }
+}
+
+/* Tablet & phone: one column, line on the left */
+@media screen and (max-width: 1024px) {
+  .exp-timeline {
+    grid-template-columns: 1fr;
+    row-gap: 1.1rem;
+    background-position: 24px 0; /* 8px padding + 1px + half the 34px dot, minus half the line */
+  }
+
+  .exp-item,
+  .exp-item--right,
+  .exp-item--left {
+    grid-column: 1;
+    grid-row: auto;
+    padding-left: 52px;
+  }
+
+  .exp-item .exp-dot {
+    left: 1px;
+    right: auto;
+  }
+}

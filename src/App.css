@@ -1,0 +1,273 @@
+body,
+html,
+#root {
+  background-color: black;
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  margin: 0;
+  padding: 0;
+}
+
+.section-navigate {
+  position: fixed;
+  left: 93%;
+  top: 13%;
+  right: 1em;
+  transform: translateY(-50%);
+  z-index: 1031;
+  opacity: 1;
+  transition: opacity 0.05s ease;
+}
+
+.section-navigate__items::before {
+  content: "";
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(transparent 0, white 15%, white 85%, transparent);
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.section-navigate__link {
+  text-decoration: none;
+  position: relative;
+}
+
+.section-navigate__link::before {
+  content: "\25CF";
+  width: 20px;
+  height: 20px;
+  font-size: 13px;
+  line-height: 26px;
+  color: white;
+  position: relative;
+}
+
+.section-navigate__link.is--active::before {
+  content: "\25CF";
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  left: 0;
+  display: none;
+}
+
+.fullHeight {
+  height: 100vh !important;
+}
+
+header h1 {
+  font-size: 70px;
+  padding-left: 0.5em;
+  font-weight: 600;
+  color: #fdfdfe;
+  text-shadow: 0px 0px 5px #2fa1be, 0px 0px 10px #2fa1be, 0px 0px 10px #2fa1be,
+    0px 0px 20px #2fa1be;
+}
+
+@media screen and (max-width: 720px) {
+  header h1 {
+    font-size: 40px;
+  }
+
+  .proj-card {
+    height: 100%;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  header h1 {
+    font-size: 100px;
+  }
+}
+/* ---------- Hero styling ---------- */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+.hero-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: hero-pulse 1.8s ease-in-out infinite;
+}
+
+.hero-greeting {
+  color: #fde68a;
+  text-shadow: 0 0 22px rgba(253, 230, 138, 0.35);
+}
+
+.hero-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: hero-wave 2.4s ease-in-out infinite;
+}
+
+.hero-name {
+  background: linear-gradient(100deg, #f97316, #f43f5e, #a855f7, #22d3ee, #f97316);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: hero-shimmer 6s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.35));
+  letter-spacing: -0.02em;
+}
+
+.hero-bio {
+  color: #bfdbfe;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.10), rgba(168, 85, 247, 0.06));
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  border-left: 3px solid #22d3ee;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes hero-shimmer {
+  to { background-position: 250% center; }
+}
+
+@keyframes hero-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes hero-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name, .hero-wave, .hero-badge__dot { animation: none; }
+}
+
+/* ---------- Education & Awards ---------- */
+.edu-heading {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 18px rgba(253, 230, 138, 0.3);
+}
+
+.edu-card {
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid;
+  border-left-width: 4px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.edu-card__level {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.edu-card__inst {
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.edu-card__score {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.edu-chip {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.award-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.10), rgba(249, 115, 22, 0.04));
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.award-card__year {
+  padding: 0.2rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 800;
+  color: #1c1917;
+  background: linear-gradient(135deg, #fde047, #f97316);
+}
+
+.award-card__title {
+  color: #fef9c3;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Section transitions ---------- */
+/* Content eases in as its section arrives and settles out once it has left */
+.section-content {
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.section-content:not(.is-active) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.section-content.is-active {
+  opacity: 1;
+  transform: none; /* "none" (not translateY(0)) so fixed children, like the toast, stay viewport-fixed */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-content {
+    transition: none;
+  }
+}
+
+/* ---------- Scroll box (see components/layout/ScrollBox.jsx) ---------- */
+.scroll-box {
+  position: relative; /* + z-index: paint above the page's background canvas */
+  z-index: 1;
+  max-height: calc(100vh - 8.5rem); /* the page title takes the rest */
+  max-height: calc(100dvh - 8.5rem); /* dvh accounts for phone browser bars */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}

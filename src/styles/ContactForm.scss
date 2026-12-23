@@ -1,0 +1,180 @@
+.dialog {
+  display: inline-block;
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 3px solid rgb(126 34 206);
+  background: transparent;
+  clear: both;
+
+  &:before {
+    position: absolute;
+    bottom: -50px;
+    height: 50px;
+    width: 90px;
+  }
+
+  &.comic {
+    &:before {
+      height: 3px;
+      width: 3px;
+      bottom: -25px;
+      border-radius: 100%;
+      left: 135px;
+    }
+    &.title:before {
+      box-shadow: 0 0 0 8px black, 0 0 0 10px rgb(126 34 206),
+        20px 20px 0px 6px black, 20px 20px 0px 8px rgb(126 34 206),
+        38px 33px 0px 3px black, 38px 33px 0px 5px rgb(126 34 206);
+    }
+  }
+}
+
+// textarea.cus-field: textareas have no type attribute, but should look like the inputs
+.cus-field[type="text"],
+textarea.cus-field {
+  border: 2px solid #afbdcf;
+  border-radius: 5px;
+  color: #afbdcf;
+  font-size: 18px;
+  padding-left: 20px;
+  box-shadow: none;
+}
+
+// Invalid email: must come after the rule above to win over its border color
+.cus-field.border-red-500 {
+  border-color: #ef4444;
+}
+
+.cus-field:focus + label,
+.cus-field:valid + label {
+  font-size: 14px;
+  color: #afbdcf;
+  top: -8px;
+  left: 10px;
+  background: black;
+  padding: 0px 6px;
+}
+
+.input_wrap {
+  width: auto;
+  height: auto;
+  position: relative;
+}
+
+.input_wrap label {
+  font-size: 16px;
+  color: #afbdcf;
+  padding: 14px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: 0.2s ease all;
+  -moz-transition: 0.2s ease all;
+  -webkit-transition: 0.2s ease all;
+  pointer-events: none;
+}
+
+.cus-btn {
+  button {
+    font-size: 17px;
+    padding: 0.5em 2em;
+    border: transparent;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    background: dodgerblue;
+    color: white;
+    border-radius: 4px;
+  }
+
+  button:hover {
+    background: rgb(2, 0, 36);
+    background: linear-gradient(
+      90deg,
+      rgba(30, 144, 255, 1) 0%,
+      rgba(0, 212, 255, 1) 100%
+    );
+  }
+
+  button:active {
+    transform: translate(0em, 0.2em);
+  }
+}
+
+/* Padding for the form's scroll box (the box itself is in App.css) */
+.contact-scroll {
+  padding: 0.25rem 0.25rem 1.5rem;
+}
+
+/* Success / error toast */
+.contact-toast {
+  position: fixed;
+  top: 1rem;
+  right: 5.5rem; /* clear of the side navigation dots */
+  left: 1rem;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+
+  @media (max-width: 640px) {
+    right: 1rem;
+    justify-content: center;
+  }
+}
+
+.contact-toast__box {
+  max-width: 28rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  animation: contact-toast-in 0.25s ease-out;
+
+  &.is-success {
+    background: #fff;
+    color: #111827;
+  }
+
+  &.is-error {
+    background: #b91c1c;
+    color: #fff;
+  }
+
+  p + p {
+    margin-top: 0.35rem;
+  }
+
+  a {
+    pointer-events: auto; /* the container ignores clicks; the fallback link must not */
+    text-decoration: underline;
+    font-weight: 700;
+    word-break: break-all;
+  }
+}
+
+@keyframes contact-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-toast__box {
+    animation: none;
+  }
+}
+
+/* Phones: keep inputs at 16px+ so iOS Safari doesn't zoom the page on focus */
+@media screen and (max-width: 720px) {
+  .cus-field[type="text"],
+  textarea.cus-field {
+    font-size: 16px;
+  }
+}
